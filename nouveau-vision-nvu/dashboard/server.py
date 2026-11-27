@@ -319,6 +319,21 @@ def wallet_transactions():
     ):
         transactions = []
 
+    transactions = sorted(
+        transactions,
+        key=lambda transaction: (
+            int(
+                transaction.get("time")
+                or transaction.get("timereceived")
+                or 0
+            ),
+            str(
+                transaction.get("txid")
+                or ""
+            ),
+        ),
+        reverse=True,
+    )
     return jsonify({
         "ok": True,
         "count": len(
@@ -731,7 +746,7 @@ def search():
 def version():
     return jsonify({
         "ok": True,
-        "dashboardVersion": "1.2.2",
+        "dashboardVersion": "1.3.1",
         "project": "Nouveau-Vision Unit",
         "ticker": "NVU",
     })

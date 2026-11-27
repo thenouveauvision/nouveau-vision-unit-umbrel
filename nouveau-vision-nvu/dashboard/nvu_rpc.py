@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
@@ -42,7 +43,13 @@ class NVURPC:
             self.password,
         )
 
-    def call(self, method, params=None):
+    def call(
+        self,
+        method,
+        params=None,
+        *,
+        wallet=None,
+    ):
         payload = {
             "jsonrpc": "1.0",
             "id": "nvu-dashboard",
@@ -50,9 +57,23 @@ class NVURPC:
             "params": params or [],
         }
 
+        rpc_url = self.url
+
+        if wallet is not None:
+            wallet_path = (
+                "wallet/"
+                if wallet == ""
+                else "wallet/"
+                + quote(
+                    str(wallet),
+                    safe="",
+                )
+            )
+            rpc_url = self.url + wallet_path
+
         try:
             response = self.session.post(
-                self.url,
+                rpc_url,
                 json=payload,
                 timeout=10,
             )
@@ -125,7 +146,8 @@ class NVURPC:
 
     def wallet_info(self):
         return self.call(
-            "getwalletinfo"
+            "getwalletinfo",
+            wallet="",
         )
 
     def wallet_transactions(
@@ -142,6 +164,7 @@ class NVURPC:
                 int(skip),
                 bool(include_watchonly),
             ],
+            wallet="",
         )
 
     def received_addresses(
@@ -157,6 +180,7 @@ class NVURPC:
                 bool(include_empty),
                 bool(include_watchonly),
             ],
+            wallet="",
         )
 
     def difficulty(self):
