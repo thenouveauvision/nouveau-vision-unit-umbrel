@@ -29,9 +29,9 @@ The app includes:
 
 | Component | Version |
 |---|---:|
-| Nouveau-Vision Umbrel App | 1.2.1 |
+| Nouveau-Vision Umbrel App | 1.2.3 |
 | NVUN | 1.0.0 |
-| NVU Dashboard | 1.2.1 |
+| NVU Dashboard | 1.3.1 |
 | ASICseer-NVU | 1.0.0 |
 
 ---
